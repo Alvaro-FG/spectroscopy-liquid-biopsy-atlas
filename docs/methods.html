@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- gen:head -->
+  <title>Methods: scope, searches, extraction and checks</title>
+  <meta name="description" content="How the atlas is compiled: what is included, how studies are found, extracted and checked, field definitions, licence and update history.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spectroscopic Liquid Biopsy Atlas">
+  <meta property="og:title" content="Methods: scope, searches, extraction and checks">
+  <meta property="og:description" content="How the atlas is compiled: what is included, how studies are found, extracted and checked, field definitions, licence and update history.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- /gen:head -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- gen:header -->
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spectroscopic Liquid Biopsy Atlas, home">
+        <svg viewBox="0 0 36 20" aria-hidden="true"><path d="M1 17 L6 16 L9 12 L11 15 L14 15 L17 3 L19 13 L21 9 L23 15 L28 15 L30 12 L32 16 L35 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Spectroscopic Liquid Biopsy Atlas</span>
+      </a>
+      <a class="updated" href="methods.html#history" title="What changed in each update">Last updated <time datetime="2026-12-19">19 December 2026</time></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="studies.html">Published studies</a></li>
+          <li><a href="ongoing.html">Ongoing work</a></li>
+          <li><a href="resources.html">Data and resources</a></li>
+          <li><a href="methods.html" aria-current="page">Methods</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /gen:header -->
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Methods</h1>
+      <p>What the atlas includes, how the records were found and checked, what each field means, and how it is kept up to date.</p>
+    </div>
+
+    <div class="methods prose">
+      <h2 id="scope">What is included</h2>
+      <p>Primary studies on <strong>human biofluids</strong> analysed with <strong>vibrational spectroscopy</strong> to detect, diagnose, stage, screen for or monitor a disease or condition, from any year.</p>
+      <ul>
+        <li>Biofluids: serum, plasma, whole blood, dried blood spots, blood cells, saliva, urine, cerebrospinal fluid, tears, sputum and lavage, swabs, synovial fluid, effusions, bile, amniotic, cervicovaginal and seminal fluid, and extracellular vesicles isolated from these.</li>
+        <li>Techniques: Raman, resonance Raman, surface-enhanced Raman (SERS), stimulated and coherent Raman, attenuated total reflection, transmission and high-throughput FTIR, near-infrared, quantum-cascade-laser infrared, optical photothermal infrared and field-resolved infrared spectroscopy.</li>
+        <li>Not included: tissue and biopsies, cell lines, animal models, measurements through the skin, exhaled breath, cultured microbial isolates, and non-vibrational methods such as NMR, mass spectrometry or fluorescence alone. Useful datasets of isolates or cells are still listed among the open datasets.</li>
+      </ul>
+      <p>Registered clinical studies, companies, funded projects, networks and cohorts are included when they apply these techniques to human biofluids for a clinical purpose.</p>
+
+      <h2 id="sources">How records were found</h2>
+      <p>Records come from literature databases (PubMed, Europe PMC and publisher sites), preprint servers, trial registries (ClinicalTrials.gov, ISRCTN, ChiCTR, CTRI, ReBEC and others, often read through registry mirror sites), UK ethics-approval summaries, funder databases (CORDIS, UKRI, NIHR, NIH), company and regulator announcements, and data repositories (Zenodo, Figshare, Mendeley Data, Kaggle, GitHub, Dryad, OSF). Records are found and their details extracted with the help of AI tools (Claude, an AI assistant), then checked as described below; some values may therefore be inaccurate, and corrections are welcome (see <a href="#contribute">Suggest a correction or a study</a>). Coverage is broad but not exhaustive; relevant papers found but not yet extracted are kept in a backlog of leads.</p>
+
+      <h2 id="extraction">How studies were extracted</h2>
+      <ul>
+        <li><strong>Headline result.</strong> Sensitivity, specificity, accuracy and AUC are for each paper's main comparison, taken from the most independent evaluation reported: an external cohort, then an independent test set, then cross-validation. Values are as published, not recalculated. Other results are in each study's details.</li>
+        <li><strong>Balanced accuracy</strong> is the mean of the reported sensitivity and specificity, for studies that report both.</li>
+        <li><strong>Performance reported per</strong> says whether results were computed per patient (or sample) or per spectrum. Splitting spectra from the same person between training and test sets can overstate accuracy.</li>
+        <li><strong>NR</strong> means not reported in the source that was read. <span data-basis>Many records were extracted from the abstract only because the full text was not accessible</span>, so instrument and preparation details are often missing for those.</li>
+        <li>Studies differ in disease, comparison groups and prevalence, so their accuracies are not directly comparable.</li>
+      </ul>
+
+      <h2 id="quality">How reliable it is</h2>
+      <ul data-quality><!-- gen:quality --><li>A random sample of 40 published-study records was re-checked independently against the papers in November 2026: every DOI was correct, 24 records were fully correct, 11 had minor issues and 3 had major issues; all were fixed or removed.</li><li>24 records in the registered-studies, ongoing-efforts and aggregating-resources tables were re-checked independently in November 2026: 18 were fully correct and 6 had minor issues, all fixed.</li><li>November 2026 second pass: 169 studies (P328-P496; most published in 2025-2026) were added from PubMed and web searches, including a targeted search of swabs, sputum, lavage, tears, cerebrospinal and synovial fluid, and extracted from abstracts only, so instrument, cohort and validation details are often &#x27;NR&#x27;. Ten were re-checked against their abstracts (see the changelog).</li><li>December 2026 third and fourth passes: 153 studies (P497-P649) were added from PubMed and Europe PMC searches and extracted from abstracts only.</li><li>December 2026: participants, samples and spectra were recorded separately for every study, from the full text where it is open (194 studies) and the abstract otherwise.</li><li>19 December 2026: every study P001-P572 with an abstract (531) was re-extracted blind and compared with its record; 194 values in 109 studies were corrected, and an independent check of 20 random corrections confirmed 18 (2 unclear, none wrong). No study is retracted; 10 have published corrections, noted in their records.</li><!-- /gen:quality --></ul>
+      <p>If you find an error, please report it (see below). Check the original paper before relying on any figure.</p>
+
+      <h2 id="fields">Fields and vocabularies</h2>
+      <p>Every table, its columns and the allowed values for controlled columns. Several values in one cell are separated by a semicolon.</p>
+      <div data-dict></div>
+
+      <h2 id="history">Update history</h2>
+      <p>The atlas is updated about once a month: new papers, preprints and registrations are screened, the status of open registered studies is re-checked, and a sample of records is re-checked against its sources every few months.</p>
+      <div class="log" data-history><!-- gen:history --><div><h3>19 December 2026 (version 2026.12, fourth pass and full re-check)</h3><ul><li>Added 77 published studies (P573-P649): 7 published since 9 December and 70 older studies found by searching other biofluids (cerebrospinal fluid, tears, sputum, swabs, extracellular vesicles, synovial fluid and others), pre-2020 serum SERS of cancer, and neurological, infectious, metabolic, renal, cardiovascular, autoimmune, psychiatric and obstetric conditions. All were extracted from abstracts only.</li><li>Re-checked every study P001-P572 against its abstract (and, for 219 studies, the open full text) by blind re-extraction: 194 values were corrected in 109 studies, mostly the validation type, the classification level and headline figures taken from a secondary comparison; each correction is described in the study&#x27;s spot_check field. 41 studies with no abstract available could not be re-checked.</li><li>An independent check of 20 random corrections confirmed 18, found 2 unclear and none wrong; one of the unclear ones (P277) was reverted.</li><li>No study in the atlas is retracted (Crossref and Europe PMC). Ten have a published correction and one a new version; their notes say so. Five pairs of studies that appear to report the same cohort are noted in each record.</li><li>Added 24 reviews (R076-R099), 1 meta-analysis (A026), 9 leads and 25 documented exclusions. 14 older leads that are now included or excluded were removed from the leads list.</li><li>Website: study pages and topic pages show participants, samples and spectra; page titles and descriptions are shorter, so search results show them in full; the study list and download pages describe the atlas as a dataset for Google Dataset Search; an llms.txt guide for AI assistants was added; and the date of the latest update now shows beside the site name on every page.</li><li>Every page now says that the records were gathered and extracted with the help of AI tools and may contain errors, with an email address for reporting them. The maintainer is Álvaro Fernández-Galiana.</li><li>The Overview page now shows the number of published studies per year by technique family (Raman, infrared, and both), in place of the illustrative spectrum; selecting a year opens that year&#x27;s studies.</li></ul></div><div><h3>10 December 2026 (version 2026.12, participants, samples and spectra)</h3><ul><li>Each study now records three counts: participants (distinct people), samples (specimens measured) and spectra, in place of the single cohort size. Where only participants are given, one sample per person is assumed and the counts_basis field says so; counts_note explains how each was derived. The counts were taken from the full text where it is open (194 studies) and from the abstract otherwise.</li><li>The accuracy chart on the Published studies page can plot study size as participants, samples or spectra, and shows the points only, without median trend lines.</li></ul></div><div><h3>9 December 2026 (version 2026.12, third pass)</h3><ul><li>Added 76 published studies (P497-P572): 18 published since 21 November and 58 older studies found by checking coverage of serum SERS of gastric, colorectal, oesophageal and nasopharyngeal cancer and of serum infrared spectroscopy of cancer. All were extracted from abstracts; two headline values were corrected after an automatic check against the abstracts.</li><li>Added 8 reviews and methods papers (R068-R075), 1 systematic review (A025), 3 leads and 17 documented exclusions. Labelled SERS assays (nanotags, aptamers, CRISPR) were included only where the paper reports diagnostic performance in patients.</li></ul></div><div><h3>21 November 2026 (version 2026.11, second pass)</h3><ul><li>Renamed the site to the Spectroscopic Liquid Biopsy Atlas and added a statement of its aims to the Overview page.</li><li>Added a page for every published study and topic pages by biofluid, disease area, condition and technique, so that the records can be found by search engines and AI assistants.</li><li>Added 154 published studies (P328-P481), mostly from 2025-2026, found by PubMed searches of Raman/SERS and infrared spectroscopy of blood, saliva, urine and other biofluids. They include the first field-resolved infrared study of a biofluid (Kepesidis 2025, 2,533 participants), a plasma infrared study of mortality risk in coronary artery disease with three external cohorts (von Scheidt 2026), and many new saliva and urine studies.</li><li>All new records were extracted from abstracts only (extraction basis &quot;Abstract only&quot;).</li><li>Added 2 open datasets (D102 Lyme disease blood Raman, D103 cholangiocarcinoma serum SERS), 7 methods and pre-analytical papers (R061-R067), 1 meta-analysis (A024) and 1 UK study summary (T055, MICROSCREEN).</li><li>Added 15 more studies (P482-P496) from a targeted search of other biofluids: nasal and nasopharyngeal swabs, sputum, bronchoalveolar lavage, tears, cerebrospinal fluid and synovial fluid. They include the first AFM-IR study of a clinical biofluid (tears in diabetes, Kondrakhova 2025).</li><li>Added a licence and credit notice to the website, downloads and workbook: the CC BY 4.0 licence covers this compilation; papers and datasets stay with their authors, and no copies of other groups&#x27; data are hosted.</li><li>Leads: 6 leads were resolved; 6 new leads were added for checking. About 85 older leads (mostly pre-2024 papers) remain for future updates.</li><li>Spot check: 10 random new records were re-checked against their abstracts; all biofluid, technique, cohort and headline figures matched. Two records listed unspecified cross-validation as k-fold; both were corrected to &quot;Unclear&quot;.</li></ul></div><div><h3>9 November 2026 (version 2026.11)</h3><ul><li>First public release: 327 published studies (1995–2026), 54 registered studies, 37 ongoing efforts, 23 aggregating resources, 101 open datasets, spectral libraries and tools, and 60 reviews and methods papers.</li><li>Five studies added while searching trial registries and company efforts, including the EMBRACE multicentre validation of a serum infrared brain-tumour test (P323).</li><li>Independent spot checks of 40 published-study records and 24 records in the newer tables; all issues found were fixed.</li></ul></div><!-- /gen:history --></div>
+
+      <h2 id="contribute">Suggest a correction or a study</h2>
+      <p data-contribute><!-- gen:contribute -->To suggest a study, a registration, a dataset or a correction, email <a href="mailto:alvarofernandezgaliana@gmail.com?subject=Spectroscopic%20Liquid%20Biopsy%20Atlas%3A%20error%20report">alvarofernandezgaliana@gmail.com</a>, with the DOI or registry ID and a sentence on why it belongs here.<!-- /gen:contribute --></p>
+
+      <h2 id="cite">How to cite</h2>
+      <p class="cite" data-cite><!-- gen:cite -->Álvaro Fernández-Galiana. Spectroscopic Liquid Biopsy Atlas, version 2026.12 (updated 19 December 2026). Data licensed CC BY 4.0.<!-- /gen:cite --></p>
+      <p style="margin-top:0.75rem">Please also cite the original studies and datasets you use. A figure taken from the atlas is the authors' reported result; check it in the original paper and cite that paper.</p>
+
+      <h2 id="licence">Licence and credit</h2>
+      <p>The tables are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse them for any purpose, crediting the atlas, linking to the licence and saying if you changed anything. The licence covers the compilation: the selection of records, the columns and vocabularies, and the summaries and notes written for the atlas.</p>
+      <p>It does not cover the works described. The papers belong to their authors and publishers; titles, bibliographic details and reported figures are factual information taken from them, and no abstract or article text is reproduced. No copies of other groups' spectra are hosted here: the datasets table records where each dataset is held and the licence its owners state, and each should be used under its own terms.</p>
+      <p>If you are an author and a record about your work is wrong, or you would like it changed or removed, <span data-contribute-short><!-- gen:contribute-short -->email <a href="mailto:alvarofernandezgaliana@gmail.com?subject=Spectroscopic%20Liquid%20Biopsy%20Atlas%3A%20error%20report">alvarofernandezgaliana@gmail.com</a><!-- /gen:contribute-short --></span> and it will be dealt with at the next update.</p>
+      <p>The website code is MIT-licensed. It uses <a href="https://d3js.org/">d3</a> (ISC licence) and the IBM Plex typefaces (SIL Open Font Licence).</p>
+    </div>
+  </main>
+
+  <footer class="site-foot"><div class="wrap" data-footer><!-- gen:footer --><p>Spectroscopic Liquid Biopsy Atlas. Version 2026.12, last updated 19 December 2026.</p><p>Data licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; website code MIT.</p><p>The records were gathered and extracted with the help of AI tools and may contain errors. If you find one, please email <a href="mailto:alvarofernandezgaliana@gmail.com?subject=Spectroscopic%20Liquid%20Biopsy%20Atlas%3A%20error%20report">alvarofernandezgaliana@gmail.com</a>.</p><p>Performance figures are as reported by each study's authors and are not comparable across studies. Check the original papers before relying on them, and cite them when you use them. Linked papers and datasets belong to their authors; see <a href="methods.html#licence">Licence and credit</a>.</p><!-- /gen:footer --></div></footer>
+  <script src="assets/common.js"></script>
+  <script src="assets/methods.js"></script>
+</body>
+</html>

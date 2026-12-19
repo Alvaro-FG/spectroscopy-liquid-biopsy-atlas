@@ -1,0 +1,28 @@
+# Checks the data and test-builds the site for pull requests and for pushes to branches other than main.
+# Nothing is published; a red cross means validate.py or build.py found a problem (see the log).
+name: Validate data
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r scripts/requirements.txt
+      - name: Check the data
+        run: python scripts/validate.py
+      - name: Test the build
+        run: python scripts/build.py
+      - name: Check links and page metadata
+        run: python scripts/check_site.py

@@ -1,0 +1,49 @@
+# Checks the data, builds the website and downloads, and publishes them with GitHub Pages.
+# Runs on every push to main, and on demand from the Actions tab ("Run workflow").
+# One-time setup: Settings > Pages > Source: GitHub Actions.
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r scripts/requirements.txt
+      - name: Check the data
+        run: python scripts/validate.py
+      - name: Build the website and downloads
+        run: python scripts/build.py
+      - name: Check links and page metadata
+        run: python scripts/check_site.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,185 @@
+{
+ "disease_category": [
+  "Infectious – viral",
+  "Infectious – bacterial/fungal",
+  "Infectious – parasitic",
+  "Sepsis/critical care",
+  "Cancer",
+  "Neurological",
+  "Psychiatric/neurodevelopmental",
+  "Metabolic/endocrine",
+  "Renal/urological",
+  "Hepatic/gastrointestinal",
+  "Cardiovascular",
+  "Autoimmune/rheumatic/musculoskeletal",
+  "Respiratory",
+  "Obstetric/gynaecological/reproductive",
+  "Hematological (non-malignant)",
+  "Ocular",
+  "Oral/dental",
+  "Multi-condition/health screening",
+  "Other"
+ ],
+ "biofluid": [
+  "Serum",
+  "Plasma",
+  "Whole blood",
+  "Dried blood spot",
+  "Blood cells",
+  "Saliva",
+  "Urine",
+  "CSF",
+  "Tears",
+  "Sweat",
+  "Sputum",
+  "BAL fluid",
+  "Swab (nasal/NP/OP)",
+  "Gargle/mouthwash",
+  "Exhaled breath condensate",
+  "Synovial fluid",
+  "Pleural effusion",
+  "Ascites/peritoneal fluid",
+  "Bile",
+  "Amniotic fluid",
+  "Cervicovaginal fluid",
+  "Semen/seminal plasma",
+  "Follicular fluid",
+  "Breast milk",
+  "Gingival crevicular fluid",
+  "Ocular fluid",
+  "Extracellular vesicles"
+ ],
+ "technique": [
+  "Raman",
+  "Resonance Raman",
+  "SERS",
+  "SRS",
+  "CARS",
+  "TERS",
+  "ATR-FTIR",
+  "Transmission FTIR",
+  "Transflection FTIR",
+  "HT-FTIR",
+  "FTIR microscopy/imaging",
+  "FTIR (mode NR)",
+  "NIR",
+  "QCL-IR",
+  "O-PTIR",
+  "AFM-IR",
+  "Field-resolved IR",
+  "THz",
+  "Photoacoustic IR"
+ ],
+ "technique_family": [
+  "Raman",
+  "IR",
+  "Raman+IR",
+  "Other"
+ ],
+ "approach": [
+  "Label-free fingerprint",
+  "Targeted/labelled assay",
+  "Analyte quantification",
+  "Mixed"
+ ],
+ "sample_state": [
+  "Dried",
+  "Liquid",
+  "Dried + liquid",
+  "NR"
+ ],
+ "validation_type": [
+  "External cohort",
+  "Independent test set",
+  "Repeated random splits",
+  "k-fold CV",
+  "Leave-one-out CV",
+  "Leave-one-patient-out CV",
+  "None/training only",
+  "Unclear"
+ ],
+ "classification_level": [
+  "Patient/sample-level",
+  "Spectrum-level",
+  "Unclear"
+ ],
+ "data_availability": [
+  "Open",
+  "In article/SI only",
+  "On request",
+  "Not stated",
+  "Restricted"
+ ],
+ "extraction_basis": [
+  "Full text",
+  "Abstract + partial full text",
+  "Abstract only"
+ ],
+ "dataset_category": [
+  "Paper-linked clinical biofluid dataset",
+  "Other clinical/biomedical dataset",
+  "ML benchmark/collection",
+  "Reference spectral library/database",
+  "Band-assignment reference",
+  "Software with bundled datasets",
+  "Other-modality resource"
+ ],
+ "review_type": [
+  "Review",
+  "Meta-analysis",
+  "Pre-analytical/standardisation",
+  "Protocol",
+  "Database/software paper",
+  "Technology/method paper",
+  "Perspective"
+ ],
+ "status_group": [
+  "Planned or recruiting",
+  "Active, not recruiting",
+  "Completed",
+  "Unknown (not updated)",
+  "Stopped early or withdrawn",
+  "Status not reported"
+ ],
+ "spectroscopy_role": [
+  "Primary index test",
+  "Secondary or exploratory outcome"
+ ],
+ "purpose": [
+  "Diagnosis",
+  "Screening/early detection",
+  "Prognosis/monitoring",
+  "Treatment response",
+  "Other"
+ ],
+ "effort_type": [
+  "Company/product",
+  "Regulatory/HTA milestone",
+  "Funded research project",
+  "Consortium/network/society",
+  "Standardisation/reference materials",
+  "Cohort/biobank with spectroscopy",
+  "Health economics/implementation",
+  "Preprint (not peer reviewed)",
+  "Other"
+ ],
+ "resource_type": [
+  "Meta-analysis",
+  "Systematic review",
+  "Scoping review",
+  "Umbrella review",
+  "Bibliometric analysis",
+  "Tabulated narrative review",
+  "Registered review protocol",
+  "Dataset hub/benchmark",
+  "Spectral library",
+  "Literature database/knowledge base",
+  "Foundation-model corpus",
+  "Data standard/FAIR initiative"
+ ],
+ "confidence": [
+  "High",
+  "Medium",
+  "Low"
+ ]
+}

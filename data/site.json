@@ -1,0 +1,26 @@
+{
+ "title": "Spectroscopic Liquid Biopsy Atlas",
+ "tagline": "Raman and infrared spectroscopy of human biofluids for disease diagnosis",
+ "description": "An open, curated atlas of studies that use vibrational spectroscopy (Raman, SERS and infrared) of blood, saliva, urine, swabs, sputum, cerebrospinal fluid and other human biofluids, the liquid biopsies, for disease diagnosis, with registered clinical studies, ongoing efforts and links to open spectral datasets.",
+ "repository_url": "",
+ "site_url": "",
+ "doi": "",
+ "google_verification": "",
+ "maintainers": [
+  "Álvaro Fernández-Galiana"
+ ],
+ "contact": "alvarofernandezgaliana@gmail.com",
+ "license_data": "CC BY 4.0",
+ "license_data_url": "https://creativecommons.org/licenses/by/4.0/",
+ "license_code": "MIT",
+ "first_release": "2026-11-09",
+ "last_updated": "2026-12-19",
+ "quality_notes": [
+  "A random sample of 40 published-study records was re-checked independently against the papers in November 2026: every DOI was correct, 24 records were fully correct, 11 had minor issues and 3 had major issues; all were fixed or removed.",
+  "24 records in the registered-studies, ongoing-efforts and aggregating-resources tables were re-checked independently in November 2026: 18 were fully correct and 6 had minor issues, all fixed.",
+  "November 2026 second pass: 169 studies (P328-P496; most published in 2025-2026) were added from PubMed and web searches, including a targeted search of swabs, sputum, lavage, tears, cerebrospinal and synovial fluid, and extracted from abstracts only, so instrument, cohort and validation details are often 'NR'. Ten were re-checked against their abstracts (see the changelog).",
+  "December 2026 third and fourth passes: 153 studies (P497-P649) were added from PubMed and Europe PMC searches and extracted from abstracts only.",
+  "December 2026: participants, samples and spectra were recorded separately for every study, from the full text where it is open (194 studies) and the abstract otherwise.",
+  "19 December 2026: every study P001-P572 with an abstract (531) was re-extracted blind and compared with its record; 194 values in 109 studies were corrected, and an independent check of 20 random corrections confirmed 18 (2 unclear, none wrong). No study is retracted; 10 have published corrections, noted in their records."
+ ]
+}

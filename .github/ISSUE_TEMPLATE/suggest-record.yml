@@ -1,0 +1,38 @@
+name: Suggest a record
+description: A published study, preprint, registered study, company or project, dataset or review that is missing.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of record is it?
+      options:
+        - Published study
+        - Preprint
+        - Registered clinical study
+        - Company, consortium, network or funded project
+        - Open dataset, spectral library or tool
+        - Meta-analysis, systematic review or other compilation
+        - Review or methods paper
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: DOI, registry ID or link
+      placeholder: "e.g. 10.1038/s41467-019-12527-5 or NCT01234567"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else we should know
+      description: For example the biofluid, the technique, the condition, or whether the spectra are shared.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: It uses vibrational spectroscopy (Raman, SERS, infrared or similar) of a human biofluid, not tissue.
+          required: true

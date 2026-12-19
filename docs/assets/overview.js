@@ -1,0 +1,57 @@
+/* Overview page: published studies per year, live counts, downloads, latest update, citation. */
+(function () {
+  "use strict";
+  const el = Site.el;
+
+  /* Published studies per year by technique family. Only published studies are counted: registered and ongoing
+     studies are in other tables. Selecting a year opens the study list filtered to that year. */
+  const yearChart = document.querySelector('[data-chart="years"]');
+  if (yearChart && window.Charts) {
+    Site.load("papers").then((papers) => {
+      const years = papers.map((p) => p.year).filter(Number.isFinite);
+      const range = [Math.min(...years), Math.max(...years)];
+      const total = document.querySelector("[data-years-total]");
+      if (total) total.textContent = `All ${papers.length} published studies, ${range[0]}–${range[1]}`;
+      const open = (yr) => { location.href = `studies.html?year_from=${yr}&year_to=${yr}`; };
+      const draw = () => Charts.studiesPerYear(yearChart, papers, range, open);
+      draw();
+      let w = yearChart.clientWidth;
+      new ResizeObserver(() => {
+        if (Math.abs(yearChart.clientWidth - w) > 8) { w = yearChart.clientWidth; draw(); }
+      }).observe(yearChart);
+    });
+  }
+
+  Promise.all([Site.load("stats"), Site.meta, Site.load("downloads"), Site.load("changelog")]).then(([s, m, files, log]) => {
+    const T = s.totals;
+    document.querySelector("[data-lead]").textContent =
+      `${T.papers} published studies (${s.papers.years[0]}–${s.papers.years[1]}), ${T.registered_studies} registered clinical studies ` +
+      `and ${T.ongoing_efforts} other efforts. Updated monthly; last updated ${Site.fmt.date(s.last_updated)}.`;
+    const set = (k, text) => document.querySelectorAll(`[data-count="${k}"]`).forEach((n) => (n.textContent = text));
+    set("papers", `${T.papers} published studies`);
+    set("registered", `${T.registered_studies} registered clinical studies`);
+    set("efforts", `${T.ongoing_efforts} other efforts`);
+
+    const size = (name) => (files.find((f) => f.file === name) || {}).bytes;
+    const items = [
+      [m.xlsx, "Excel workbook", "All tables in one workbook, with a summary sheet and the controlled vocabularies."],
+      [m.zip, "CSV files (ZIP)", "One CSV per table, the vocabularies and the data dictionary."],
+      ["database.json", "JSON", "All tables in one file, for programmatic use."],
+    ];
+    document.querySelector("[data-files]").replaceChildren(...items.map(([file, label, what]) =>
+      el("li", null, el("a", { href: `downloads/${file}`, download: "" }, label),
+        el("span", { class: "size" }, size(file) ? Site.fmt.bytes(size(file)) : ""), el("span", { class: "what" }, what))));
+
+    const latest = log[0];
+    document.querySelector("[data-log]").replaceChildren(latest
+      ? el("div", null, el("h3", null, Site.fmt.date(latest.date) + (latest.title ? ` (${latest.title})` : "")),
+        el("ul", null, ...latest.items.map((i) => el("li", null, i))),
+        el("p", { class: "small" }, el("a", { href: "methods.html#history" }, "Full update history")))
+      : el("p", { class: "muted" }, "No updates recorded yet."));
+
+    const who = m.maintainers && m.maintainers.length ? `${m.maintainers.join(", ")}. ` : "";
+    const where = m.site_url || m.repository_url || location.href.replace(/[^/]*$/, "");
+    document.querySelector("[data-cite]").textContent =
+      `${who}${m.title}, version ${m.version} (updated ${Site.fmt.date(m.last_updated)}). ${where}. Data licensed ${m.license_data}.`;
+  }).catch((e) => Site.fail(document.querySelector("[data-log]"), e));
+})();

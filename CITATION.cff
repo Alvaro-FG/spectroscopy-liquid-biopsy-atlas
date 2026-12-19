@@ -1,0 +1,25 @@
+# Citation details for the database. GitHub shows them under "Cite this repository".
+# scripts/build.py keeps version, date-released, url and repository-code in step with data/site.json.
+cff-version: 1.2.0
+message: "If you use this database, please cite it as below, and cite the original studies you rely on."
+type: dataset
+title: "Spectroscopic Liquid Biopsy Atlas"
+abstract: "A curated database of studies that use vibrational spectroscopy (Raman, SERS, infrared and related methods) of blood, saliva, urine, swabs, sputum, cerebrospinal fluid and other human biofluids to detect, diagnose or monitor disease, with registered clinical studies, ongoing efforts, compilations, open datasets and spectral libraries."
+authors:
+  - family-names: "Fernández-Galiana"
+    given-names: "Álvaro"
+    email: "alvarofernandezgaliana@gmail.com"
+license: CC-BY-4.0
+keywords:
+  - Raman spectroscopy
+  - surface-enhanced Raman spectroscopy
+  - infrared spectroscopy
+  - FTIR
+  - vibrational spectroscopy
+  - biofluids
+  - liquid biopsy
+  - clinical diagnostics
+version: "2026.12"
+date-released: 2026-12-19
+# url: "https://YOUR-ACCOUNT.github.io/spectroscopy-liquid-biopsy-atlas/"
+# repository-code: "https://github.com/YOUR-ACCOUNT/spectroscopy-liquid-biopsy-atlas"

@@ -1,0 +1,23 @@
+name: Report an error
+description: A wrong value, a broken link, a duplicate, or a record that is out of scope.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: The record ID shown on the website (for example P123) or the registry ID (for example NCT01234567).
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can the correct information be checked?
+      description: For example the table or page of the paper, or the registry record.

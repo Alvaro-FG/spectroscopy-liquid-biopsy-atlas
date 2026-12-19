@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Lock files left by Excel and LibreOffice while a CSV is open
+~$*
+.~lock.*#
+
+# Font cache made by scripts/make_figures.py
+figures/.fonts/
+
+# Built by scripts/build.py, on GitHub at every push and on your computer when you run it.
+# They are not stored in the repository, so each update's changes are only the data you edited.
+docs/data/
+docs/downloads/
+docs/study/
+docs/browse/
+docs/sitemap.xml
+docs/robots.txt
+docs/llms.txt
+
+# Private working files that must never be published
+private/
+update-kit/
+*update-kit/
+UPDATE_REPORT*.md
