@@ -77,7 +77,7 @@ def reproducible_zip(path, day):
 
 
 def update_citation(site, version, day):
-    """Keep version, release date and links in CITATION.cff in step with data/site.json."""
+    """Keep version, release date, links and DOI in CITATION.cff in step with data/site.json."""
     path = ROOT / "CITATION.cff"
     if not path.exists():
         return
@@ -87,6 +87,8 @@ def update_citation(site, version, day):
         fields["url"] = f'"{site["site_url"]}"'
     if site.get("repository_url"):
         fields["repository-code"] = f'"{site["repository_url"]}"'
+    if site.get("doi"):
+        fields["doi"] = f'"{site["doi"]}"'
     for key, value in fields.items():
         line = f"{key}: {value}"
         pattern = rf"^(?:# ?)?{re.escape(key)}:.*$"  # top-level key, possibly commented out

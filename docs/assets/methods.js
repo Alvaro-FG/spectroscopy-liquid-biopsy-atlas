@@ -37,7 +37,7 @@
     const who = m.maintainers && m.maintainers.length ? `${m.maintainers.join(", ")}. ` : "";
     const where = m.site_url || m.repository_url || location.href.replace(/[^/]*$/, "");
     document.querySelector("[data-cite]").textContent =
-      `${who}${m.title}, version ${m.version} (updated ${Site.fmt.date(m.last_updated)}). ${where}. Data licensed ${m.license_data}.`;
+      `${who}${m.title}, version ${m.version} (updated ${Site.fmt.date(m.last_updated)}). ${where}.${m.doi ? ` https://doi.org/${m.doi}.` : ""} Data licensed ${m.license_data}.`;
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   }).catch((e) => Site.fail(document.querySelector("[data-dict]"), e));
 })();

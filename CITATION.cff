@@ -9,6 +9,8 @@ authors:
   - family-names: "Fernández-Galiana"
     given-names: "Álvaro"
     email: "alvarofernandezgaliana@gmail.com"
+    affiliation: "Imperial College London"
+    orcid: "https://orcid.org/0000-0002-8940-9261"
 license: CC-BY-4.0
 keywords:
   - Raman spectroscopy
@@ -21,5 +23,5 @@ keywords:
   - clinical diagnostics
 version: "2026.12"
 date-released: 2026-12-19
-# url: "https://YOUR-ACCOUNT.github.io/spectroscopy-liquid-biopsy-atlas/"
-# repository-code: "https://github.com/YOUR-ACCOUNT/spectroscopy-liquid-biopsy-atlas"
+url: "https://alvaro-fg.github.io/spectroscopy-liquid-biopsy-atlas/"
+repository-code: "https://github.com/Alvaro-FG/spectroscopy-liquid-biopsy-atlas"

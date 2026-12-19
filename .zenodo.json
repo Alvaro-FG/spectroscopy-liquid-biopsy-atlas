@@ -1,0 +1,24 @@
+{
+  "title": "Spectroscopic Liquid Biopsy Atlas",
+  "upload_type": "dataset",
+  "description": "<p>An open, curated atlas of published studies that use vibrational spectroscopy (Raman, SERS and infrared) of human biofluids for disease diagnosis, with registered clinical studies, ongoing efforts, reviews and links to open spectral datasets. The records are the CSV files in the <code>data/</code> folder; the website is built from them.</p><p>The records were gathered and extracted with the help of AI tools and then checked, so some values may be inaccurate. Check the original papers before relying on any value, and please report errors to the maintainer.</p>",
+  "creators": [
+    {
+      "name": "Fernández-Galiana, Álvaro",
+      "affiliation": "Imperial College London",
+      "orcid": "0000-0002-8940-9261"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Raman spectroscopy",
+    "surface-enhanced Raman spectroscopy",
+    "infrared spectroscopy",
+    "FTIR",
+    "vibrational spectroscopy",
+    "biofluids",
+    "liquid biopsy",
+    "clinical diagnostics"
+  ]
+}

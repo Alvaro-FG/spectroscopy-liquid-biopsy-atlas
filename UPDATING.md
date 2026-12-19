@@ -165,7 +165,7 @@ Keep a short note of what each search returned. This can go in the pull request 
    ```
    Or push to a branch and open a pull request: the *Validate data* workflow checks it, and a reviewer merges it.
 5. Open the *Actions* tab on GitHub. The *Build and deploy site* run takes about a minute. If it fails, its log lists the file, row and problem, and the published site stays as it was.
-6. Optional: tag the release (`git tag v2026.12 && git push --tags`). If you connect the repository to Zenodo, each tag gets a citable DOI.
+6. Optional: make a release so that this version gets its own DOI. On GitHub, open *Releases → Draft a new release*, type a new tag such as `v2027.01`, give it a title such as "Version 2027.01" and choose *Publish release*. If the repository is connected to Zenodo, Zenodo archives the release within a few minutes and gives it a DOI; the concept DOI in `data/site.json` always points to the latest version.
 
 ## 8. Changing the structure
 

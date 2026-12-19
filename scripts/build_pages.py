@@ -854,7 +854,9 @@ def cite_text(S):
     who = ", ".join(S.site.get("maintainers", []))
     where = S.base or S.repo or ""
     return (f"{who + '. ' if who else ''}{S.title}, version {S.version} (updated {fmt_date(S.updated)}). "
-            f"{where + '. ' if where else ''}Data licensed {S.site.get('license_data', 'CC BY 4.0')}.")
+            f"{where + '. ' if where else ''}"
+            f"{'https://doi.org/' + S.site['doi'] + '. ' if S.site.get('doi') else ''}"
+            f"Data licensed {S.site.get('license_data', 'CC BY 4.0')}.")
 
 
 def changelog_html(entries):
