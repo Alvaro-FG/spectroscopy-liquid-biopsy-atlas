@@ -2,8 +2,8 @@
  "title": "Spectroscopic Liquid Biopsy Atlas",
  "tagline": "Raman and infrared spectroscopy of human biofluids for disease diagnosis",
  "description": "An open, curated atlas of studies that use vibrational spectroscopy (Raman, SERS and infrared) of blood, saliva, urine, swabs, sputum, cerebrospinal fluid and other human biofluids, the liquid biopsies, for disease diagnosis, with registered clinical studies, ongoing efforts and links to open spectral datasets.",
- "repository_url": "",
- "site_url": "",
+ "repository_url": "https://github.com/Alvaro-FG/spectroscopy-liquid-biopsy-atlas",
+ "site_url": "https://Alvaro-FG.github.io/spectroscopy-liquid-biopsy-atlas/",
  "doi": "",
  "google_verification": "",
  "maintainers": [
