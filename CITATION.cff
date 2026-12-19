@@ -25,3 +25,4 @@ version: "2026.12"
 date-released: 2026-12-19
 url: "https://alvaro-fg.github.io/spectroscopy-liquid-biopsy-atlas/"
 repository-code: "https://github.com/Alvaro-FG/spectroscopy-liquid-biopsy-atlas"
+doi: "10.5281/zenodo.25431283"
