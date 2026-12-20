@@ -3,17 +3,22 @@
   "use strict";
   const el = Site.el;
 
-  /* Published studies per year by technique family. Only published studies are counted: registered and ongoing
-     studies are in other tables. Selecting a year opens the study list filtered to that year. */
+  /* Published studies per year by technique family, from 2010 to the current year, beside the introduction.
+     Only published studies are counted: registered and ongoing studies are in other tables. Earlier studies and any
+     already dated next year are counted in a note under the chart. Selecting a year opens that year's studies. */
   const yearChart = document.querySelector('[data-chart="years"]');
   if (yearChart && window.Charts) {
     Site.load("papers").then((papers) => {
-      const years = papers.map((p) => p.year).filter(Number.isFinite);
-      const range = [Math.min(...years), Math.max(...years)];
-      const total = document.querySelector("[data-years-total]");
-      if (total) total.textContent = `All ${papers.length} published studies, ${range[0]}–${range[1]}`;
+      const first = 2010, last = new Date().getFullYear();
+      const shown = papers.filter((p) => p.year >= first && p.year <= last);
+      const before = papers.filter((p) => p.year < first).length, after = papers.filter((p) => p.year > last).length;
+      document.querySelector("[data-years-total]").textContent = `${shown.length} studies published ${first}–${last}`;
+      const left = [before ? `${before} earlier studies` : "", after ? `${after} already dated ${last + 1}` : ""].filter(Boolean);
+      document.querySelector("[data-years-left]").textContent = left.length ? `${left.join(" and ")} are in the study list but not shown here.` : "";
       const open = (yr) => { location.href = `studies.html?year_from=${yr}&year_to=${yr}`; };
-      const draw = () => Charts.studiesPerYear(yearChart, papers, range, open);
+      // taller and narrower beside the text on wide screens; shorter on phones
+      const draw = () => Charts.studiesPerYear(yearChart, shown, [first, last], open,
+        { plotH: innerWidth >= 980 ? 340 : (innerWidth < 600 ? 230 : 280), tickStep: 4 });
       draw();
       let w = yearChart.clientWidth;
       new ResizeObserver(() => {

@@ -97,9 +97,9 @@
     svg.append("g").attr("class", "axis").attr("transform", `translate(${ml - 6},0)`)
       .call(d3.axisLeft(yy).tickValues(yTicks).tickFormat(d3.format("d")).tickSize(0)).call(styleAxis)
       .call((g) => g.select(".domain").remove());
-    const step = width < 520 ? 10 : 5;
+    const step = opts.tickStep || (width < 520 ? 10 : 5);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${top + plotH})`)
-      .call(d3.axisBottom(x).tickValues(years.filter((yr) => yr % step === 0)).tickSizeOuter(0)).call(styleAxis);
+      .call(d3.axisBottom(x).tickValues(years.filter((yr) => (opts.tickStep ? (yr - years[0]) % step === 0 : yr % step === 0))).tickSizeOuter(0)).call(styleAxis);
     const bw = Math.min(24, x.bandwidth());
     const off = (x.bandwidth() - bw) / 2;
     const hover = svg.append("rect").attr("fill", css("--trace-wash")).attr("y", top).attr("height", plotH).attr("visibility", "hidden");
@@ -134,13 +134,13 @@
     }
   }
 
-  Charts.studiesPerYear = function (container, rows, yearRange, onPick) {
+  Charts.studiesPerYear = function (container, rows, yearRange, onPick, layout = {}) {
     const years = d3.range(yearRange[0], yearRange[1] + 1);
     const counts = d3.rollup(rows, (v) => v.length, (r) => r.year, (r) => r.technique_family);
     stackedYears(container, {
       label: "Published studies per year by technique family",
       years, keys: FAMILIES, keyLabel: FAMILY_LABEL, colors: series().slice(0, 3), valueWord: "studies",
-      plotH: container.clientWidth < 520 ? 210 : 300,
+      plotH: layout.plotH || (container.clientWidth < 520 ? 210 : 300), tickStep: layout.tickStep,
       count: (yr, k) => (counts.get(yr) && counts.get(yr).get(k)) || 0,
       onPick,
     });
